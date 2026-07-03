@@ -1,0 +1,46 @@
+# Dependency directories
+node_modules/
+.pnpm-store/
+
+# Build outputs
+.next/
+dist/
+out/
+build/
+
+# Environment files — never commit these
+.env
+.env.local
+.env.production
+.env.staging
+.env.*.local
+
+# Only commit the example file:
+!.env.example
+
+# IDE / Editor
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# TypeScript
+*.tsbuildinfo
+
+# Testing
+coverage/
+
+# Prisma
+lib/db/generated/
+
+# Vercel
+.vercel

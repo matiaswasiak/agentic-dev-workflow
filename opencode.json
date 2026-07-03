@@ -1,0 +1,30 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permission": {
+    "read": "allow",
+    "write": "allow",
+    "edit": "allow",
+    "bash": {
+      "pnpm *": "allow",
+      "git *": "allow",
+      "node *": "allow",
+      "npx *": "allow",
+      "ls *": "allow",
+      "cat *": "allow",
+      "grep *": "allow",
+      "find *": "allow",
+      "mkdir *": "allow",
+      "rm -rf *": "deny",
+      "curl * | bash": "deny",
+      "wget * | bash": "deny",
+      "npx * --unsafe*": "deny"
+    }
+  },
+  "experimental": {
+    "file_edited": [
+      {
+        "command": ["pnpm", "lint", "--fix"]
+      }
+    ]
+  }
+}
