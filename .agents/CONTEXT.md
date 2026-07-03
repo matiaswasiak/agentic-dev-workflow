@@ -14,13 +14,6 @@ At the start of every chat, read in this order:
 3. `AGENTS.md` — team role definitions
 4. `BACKLOG.md` — active and pending tasks
 
-Load skills based on the current task:
-
-- If the task touches the database, queries, or authentication → read
-  `.agents/skills/prisma-nextauth/SKILL.md`
-- If the task touches routes, pages, layouts, middleware, or Next.js components →
-  read `.agents/skills/nextjs-app-router/SKILL.md`
-
 **Protected files — never modify without explicit approval:**
 
 - `CONTEXT.md`

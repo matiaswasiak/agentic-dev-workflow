@@ -273,7 +273,7 @@ The `.agents/` structure and `AGENTS.md` file are designed to work with:
 - **[OpenCode](https://opencode.ai)** — reads `AGENTS.md` and `opencode.json`
 - **[Claude Code](https://claude.ai/code)** — reads `AGENTS.md`
 - **[Antigravity (AGY)](https://antigravity.dev)** — reads `AGENTS.md` and `.agents/`
-- **[Cursor](https://cursor.sh)** — reads `AGENTS.md` (as `.cursorrules` equivalent)
+- **[Cursor](https://cursor.sh)** — supports `AGENTS.md` as a simpler alternative to its native `.cursor/rules/` format
 - Any LLM-based tool that accepts a system prompt or project-level instructions
 
 The skills system is tool-agnostic: a skill is just a markdown file with
