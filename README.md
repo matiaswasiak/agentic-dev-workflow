@@ -163,9 +163,9 @@ The same reasoning as model assignment applies to role assignment:
   common failure mode of a "reviewer" silently patching things instead of reporting them.
 
 > **Note**: role-based invocation syntax (e.g., `@frontend`) is supported natively
-> by OpenCode and Claude Code teams mode. In single-agent tools (Cursor, Copilot),
-> the role definitions in `AGENTS.md` still serve as context — the single agent
-> knows which "hat" to wear based on the task description.
+> by OpenCode's subagent system and Claude Code's Agent Teams. In single-agent
+> tools (Cursor, Copilot), the role definitions in `AGENTS.md` still serve as
+> context — the single agent knows which "hat" to wear based on the task description.
 
 ---
 
