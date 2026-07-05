@@ -114,6 +114,61 @@ format covering everything done in the chat. No manual formatting required.
 
 ---
 
+## Multi-Agent Orchestration
+
+For larger features, this workflow supports **specialized agents working in parallel**,
+coordinated by an orchestrator. This is defined in `AGENTS.md` and goes beyond the
+standard single-agent pipeline.
+
+### Role System
+
+| Role | Alias | Responsibility | Scope |
+| ---- | ----- | -------------- | ----- |
+| **Team Lead** | `@devlead` | Orchestrates all other agents for the task | Coordination only — no code |
+| **Frontend** | `@frontend` | UI components, layouts, accessibility, design system | Visual code only — no API or DB |
+| **Backend** | `@backend` | Server Actions, API routes, database queries, integrations | Server code only — no UI |
+| **Security** | `@security` | Auth guards, multi-tenant isolation, secret handling, rate limiting | Review mode only — no code changes |
+| **QA** | `@qa` | Test plans, verification reports, edge case analysis | Review mode only — no code changes |
+
+### How Orchestration Works
+
+When the user invokes `@devlead` for a complex task:
+
+```
+User: "@devlead implement task bulk actions"
+        ↓
+@devlead breaks the task into domain-specific subtasks
+        ↓
+@frontend  ←── implements the UI (checkboxes, toolbar, confirmation modal)
+@backend   ←── implements the server action (bulk update, validation, auth)
+        ↓
+@security reviews the implementation (are all actions authorized? tenant isolation?)
+@qa       creates a test plan and verifies acceptance criteria
+        ↓
+@devlead summarizes all results
+```
+
+### Why Separate Roles?
+
+The same reasoning as model assignment applies to role assignment:
+
+- **Cognitive isolation**: a frontend agent doesn't drift into touching the DB;
+  a backend agent doesn't get distracted by CSS. Smaller scope → fewer mistakes.
+- **Parallel specialization**: in tools that support it (OpenCode, Claude Code teams),
+  multiple agents can work simultaneously on non-overlapping parts of the codebase.
+- **Security as a first-class role**: `@security` is never the implementer.
+  Reviewers catch things implementers miss — especially in their own code.
+- **Review-only mode enforced by instruction**: `@security` and `@qa` are explicitly
+  told they cannot modify production code. This is a constraint that prevents the
+  common failure mode of a "reviewer" silently patching things instead of reporting them.
+
+> **Note**: role-based invocation syntax (e.g., `@frontend`) is supported natively
+> by OpenCode and Claude Code teams mode. In single-agent tools (Cursor, Copilot),
+> the role definitions in `AGENTS.md` still serve as context — the single agent
+> knows which "hat" to wear based on the task description.
+
+---
+
 ## Repository Structure
 
 ```
@@ -238,6 +293,14 @@ Copilot Workspace, etc.) read first. It contains:
 The permission config prevents destructive commands (`rm -rf`, `curl | bash`)
 and auto-runs the linter after every file edit.
 
+### Step 7: Adapt the role definitions in `AGENTS.md` (optional)
+
+The multi-agent roles (`@frontend`, `@backend`, `@security`, `@qa`, `@devlead`)
+are defined in `AGENTS.md`. You can add, remove, or rename roles to match your
+team's actual structure. Some paths referenced by roles (like `tests/test-plan.md`
+and `tests/report.md` used by `@qa`) are **generated on first use** — the agent
+creates them when it runs. They don't need to exist in advance.
+
 ---
 
 ## Key Principles
@@ -263,6 +326,11 @@ and auto-runs the linter after every file edit.
 6. **Protected files stay protected.** The agent knows it cannot modify
    `CONTEXT.md`, `.agents/rules/`, or `.agents/skills/`. These files are
    your contract with the agent.
+
+7. **Specialized roles outperform a generalist.** A frontend agent constrained
+   to visual code makes fewer DB mistakes. A security reviewer that cannot touch
+   production code catches more issues than one that can silently patch them.
+   Role constraints are a feature, not a limitation.
 
 ---
 
